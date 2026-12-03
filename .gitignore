@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.ipynb
+.ipynb_checkpoints/
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.venv
+.idea/
+*.csv
+*.xlsx
+*.log
+
