@@ -1,7 +1,7 @@
-![Python]([https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10?logo=python&logoColor=white))
-![Version]([https://img.shields.io/badge/version-0.9.0-blue](https://img.shields.io/badge/version-0.8.9-blue))
-![Platform]([https://img.shields.io/badge/platform-Linux-blue?logo=linux](https://img.shields.io/badge/platform-Linux-blue?logo=linux))
-![TRF]([https://img.shields.io/badge/TRF-4.09-blue](https://img.shields.io/badge/TRF-4.09-blue))
+![Python](https://img.shields.io/badge/Python-3.10?logo=python&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.8.9-blue)
+![Platform](https://img.shields.io/badge/platform-Linux-blue?logo=linux)
+![TRF](https://img.shields.io/badge/TRF-4.09-blue)
 
 # Synopsis
 vntrprofiler is an automated pipeline designed to perform multilocus variable number tandem repeat analysis (MLVA) using whole-genome sequencing data. The pipeline performs primer-based VNTR locus identification, tandem repeat detection, repeat copy number determination, and VNTR profile generation. 
