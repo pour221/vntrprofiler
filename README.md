@@ -83,7 +83,6 @@ $ python ./vntrprofiler/cli.py -h
 ```
 Note: it make cause some troubles with dependecies.  
 
----
 ## Output files
 vntrprofiler generates the following output directories:
 
@@ -106,7 +105,6 @@ Example of `vntr_profiles.csv`:
 
 Additional output files can be generated using the `--save_dump` (add raw data to output, *before* canonical repeat-unit size selection step), `--excel_needed` (add output in `*.xsls` format), and `--report` (add some analysis information) options.
 
----
 # Usage
 Pipeline has three main command and several subcommands. 
 ## Check
