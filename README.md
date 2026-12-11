@@ -82,6 +82,7 @@ You can use pipeline without installation:
 $ python ./vntrprofiler/cli.py -h
 ```
 Note: it make cause some troubles with dependecies.  
+
 ---
 ## Output files
 vntrprofiler generates the following output directories:
@@ -92,6 +93,7 @@ vntrprofiler generates the following output directories:
 | `trf_res/`   | Tandem Repeats Finder output files.                               |
 | `vntr_prof/` | Generated VNTR profiles and associated results.                   |
 | `REPORT/`    | Analysis reports generated when the `--report` option is enabled. |
+
 `vntr_prof/vntr_profiles.csv` - primary result of pipeline workflow, consists with VNTR-profiles, which represented by repeat copy numbers at individual loci. 
 Example of `vntr_profiles.csv`:
 
@@ -101,7 +103,8 @@ Example of `vntr_profiles.csv`:
 | Genome_002 |       5 |       7 |      10 |       3 |
 | Genome_003 |       4 |       9 |      12 |       2 |
 | Genome_004 |       6 |       7 |      11 |       4 |
-Additional output files can be generated using the `--save_dump` (add raw data to output, *defore* canonical repeat-unit size selection step), `--excel_needed` (add output in `*.xsls` format), and `--report` (add some analysis information) options.
+
+Additional output files can be generated using the `--save_dump` (add raw data to output, *before* canonical repeat-unit size selection step), `--excel_needed` (add output in `*.xsls` format), and `--report` (add some analysis information) options.
 
 ---
 # Usage
