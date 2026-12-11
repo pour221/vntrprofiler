@@ -1,4 +1,4 @@
-![Python](https://img.shields.io/badge/Python-3.10?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.8.9-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux-blue?logo=linux)
 ![TRF](https://img.shields.io/badge/TRF-4.09-blue)
