@@ -1,5 +1,10 @@
+![Python]([https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10?logo=python&logoColor=white))
+![Version]([https://img.shields.io/badge/version-0.9.0-blue](https://img.shields.io/badge/version-0.8.9-blue))
+![Platform]([https://img.shields.io/badge/platform-Linux-blue?logo=linux](https://img.shields.io/badge/platform-Linux-blue?logo=linux))
+![TRF]([https://img.shields.io/badge/TRF-4.09-blue](https://img.shields.io/badge/TRF-4.09-blue))
+
 # Synopsis
-vntrprofiler is an automate pipeline which perform full process of Multiple loci VNTR analysis (MLVA) using whole genome sequencing data. For minimal usage it required genomes in fasta format and a table with primers for VNTR-loci.
+vntrprofiler is an automated pipeline designed to perform multilocus variable number tandem repeat analysis (MLVA) using whole-genome sequencing data. The pipeline performs primer-based VNTR locus identification, tandem repeat detection, repeat copy number determination, and VNTR profile generation. 
 ___
 # Requirement
 #### Python packages:
@@ -12,9 +17,9 @@ ___
 - RapidFuzz>=3.0
 - biopython>=1.85
 #### External tool:
-Tandem Repeats Finder v4.09 (https://github.com/Benson-Genomics-Lab/TRF)
+[Tandem Repeats Finder v4.09](https://github.com/Benson-Genomics-Lab/TRF)
 #### Input files
-1. Genomes in fasta format ([fasta file format](https://en.wikipedia.org/wiki/FASTA_format]))
+1. Genomes in [fasta format](https://en.wikipedia.org/wiki/FASTA_format])
 2. Primers table in csv or xlsx format, like this:
 
 | locus_name | forward_primer | reverse_primer |
@@ -77,6 +82,26 @@ You can use pipeline without installation:
 $ python ./vntrprofiler/cli.py -h
 ```
 Note: it make cause some troubles with dependecies.  
+---
+## Output files
+vntrprofiler generates the following output directories:
+
+| Directory    | Description                                                       |
+| ------------ | ----------------------------------------------------------------- |
+| `loci/`      | Extracted VNTR locus sequences in FASTA format.                   |
+| `trf_res/`   | Tandem Repeats Finder output files.                               |
+| `vntr_prof/` | Generated VNTR profiles and associated results.                   |
+| `REPORT/`    | Analysis reports generated when the `--report` option is enabled. |
+`vntr_prof/vntr_profiles.csv` - primary result of pipeline workflow, consists with VNTR-profiles, which represented by repeat copy numbers at individual loci. 
+Example of `vntr_profiles.csv`:
+
+| Genome     | locus_1 | locus_2 | locus_3 | locus_4 |
+| ---------- | ------: | ------: | ------: | ------: |
+| Genome_001 |       4 |       7 |      12 |       3 |
+| Genome_002 |       5 |       7 |      10 |       3 |
+| Genome_003 |       4 |       9 |      12 |       2 |
+| Genome_004 |       6 |       7 |      11 |       4 |
+Additional output files can be generated using the `--save_dump` (add raw data to output, *defore* canonical repeat-unit size selection step), `--excel_needed` (add output in `*.xsls` format), and `--report` (add some analysis information) options.
 
 ---
 # Usage
@@ -110,6 +135,8 @@ The second and the main command is `run`. This command is intended to run main p
 
 `-g, --genomes` - path to folder with genomes in fasta format (.fasta or .fna file extensions). It is required parameter. 
 
+`-o, --output-dir` - path to output directory. The directory must not contain files from a previous analysis.
+
 `-d, --save_dump` -  Specify if you need dump file which include all detected repeat sizes and all copy number variation
 
 `-e, --excel_needed` - Specify if you need .xlsx file. If using with `-d` dump file will be also presented as .xlsx
@@ -136,6 +163,8 @@ options:
                         Path to table (.csv or .xlsx) with primers. DEFAULT=./primers.csv
   -g GENOMES, --genomes GENOMES
                         Path to folder with genomes in fasta format (.fasta or .fna)
+  -o OUTPUT_DIR, --output-dir OUTPUT_DIR
+						Directory for analysis outputs
   -trf TRF_PARAMS, --trf_params TRF_PARAMS
                         Params for TandemRepeatFinder. Should be in '' DEFAULT="2 3 5 80 10 50 500"
   -d, --save_dump       Specify if you need dump file with repeat size and all copy number variation
@@ -181,3 +210,15 @@ Clean another directory:
 ```
 $ vntrprofiler clean -w /path/to/project/directory
 ```
+___
+## Citation
+>Full citation details will be added upon publication.
+
+If you use vntrprofiler in your research, please cite the following publication:
+> Systematic evaluation of VNTR loci as predictive features for *Yersinia pestis* strains in machine learning approaches.
+
+vntrprofiler relies on Tandem Repeats Finder. Please also cite the original TRF publication:
+> Benson, G. Tandem repeats finder: a program to analyze DNA sequences. *Nucleic Acids Research*  1999, 27(2), 573–580.
+### Software registration
+vntrprofiler is officially registered as a computer software. 
+Registration number: **2026698571**
